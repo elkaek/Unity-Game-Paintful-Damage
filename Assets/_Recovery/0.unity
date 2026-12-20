@@ -291,6 +291,7 @@ RectTransform:
   - {fileID: 1360646903}
   - {fileID: 177853196}
   - {fileID: 649464616}
+  - {fileID: 523371473}
   m_Father: {fileID: 1039670580}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -495,6 +496,143 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 38757319}
   m_CullTransparentMesh: 1
+--- !u!1 &53953904
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 53953905}
+  - component: {fileID: 53953907}
+  - component: {fileID: 53953906}
+  m_Layer: 5
+  m_Name: bufftext
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &53953905
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53953904}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 523371473}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &53953906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53953904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 78d8475cfc66d13439b579568c66340c, type: 2}
+  m_sharedMaterial: {fileID: -5935921715426530183, guid: 78d8475cfc66d13439b579568c66340c, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 0.76862746, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 48
+  m_fontSizeBase: 48
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: -49.257202, y: -256.65747, z: -51.85022, w: -261.84244}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &53953907
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 53953904}
+  m_CullTransparentMesh: 1
 --- !u!1 &58853193
 GameObject:
   m_ObjectHideFlags: 0
@@ -507,7 +645,6 @@ GameObject:
   - component: {fileID: 58853199}
   - component: {fileID: 58853198}
   - component: {fileID: 58853197}
-  - component: {fileID: 58853196}
   - component: {fileID: 58853195}
   m_Layer: 5
   m_Name: Slot_Enemy_0
@@ -555,21 +692,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &58853196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 58853193}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards:
-  - {fileID: 11400000, guid: 32c630f3174de3f43b51a3099cbaf378, type: 2}
-  - {fileID: 11400000, guid: cc3333b8ea9d7d646b2be6826d5ef948, type: 2}
 --- !u!114 &58853197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -871,7 +993,7 @@ GameObject:
   - component: {fileID: 152042962}
   - component: {fileID: 152042961}
   m_Layer: 5
-  m_Name: Image
+  m_Name: ImgVraga
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -947,7 +1069,6 @@ GameObject:
   - component: {fileID: 173531698}
   - component: {fileID: 173531697}
   - component: {fileID: 173531700}
-  - component: {fileID: 173531701}
   m_Layer: 5
   m_Name: Slot_Player_0
   m_TagString: Untagged
@@ -1076,21 +1197,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &173531701
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 173531694}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards:
-  - {fileID: 11400000, guid: 32c630f3174de3f43b51a3099cbaf378, type: 2}
-  - {fileID: 11400000, guid: cc3333b8ea9d7d646b2be6826d5ef948, type: 2}
 --- !u!1 &177853195
 GameObject:
   m_ObjectHideFlags: 0
@@ -1734,7 +1840,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2267,7 +2373,7 @@ GameObject:
   - component: {fileID: 505883116}
   - component: {fileID: 505883115}
   m_Layer: 5
-  m_Name: Image
+  m_Name: imgPlaya
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2889,6 +2995,82 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &523371472
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 523371473}
+  - component: {fileID: 523371475}
+  - component: {fileID: 523371474}
+  m_Layer: 5
+  m_Name: Buffbanner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &523371473
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523371472}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 53953905}
+  m_Father: {fileID: 2750047}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 21, y: -132}
+  m_SizeDelta: {x: 500, y: 700}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &523371474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523371472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.7406344, g: 0.3996653, b: 0.87169814, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 3285832858490981051, guid: d05083fdceb846541ba14392db8c8fbc, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &523371475
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 523371472}
+  m_CullTransparentMesh: 1
 --- !u!1 &533669639
 GameObject:
   m_ObjectHideFlags: 0
@@ -3040,7 +3222,6 @@ GameObject:
   - component: {fileID: 569736170}
   - component: {fileID: 569736169}
   - component: {fileID: 569736168}
-  - component: {fileID: 569736167}
   - component: {fileID: 569736166}
   m_Layer: 5
   m_Name: Slot_Player_2
@@ -3088,19 +3269,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &569736167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 569736164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &569736168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3681,7 +3849,6 @@ MonoBehaviour:
   battlePanel: {fileID: 1493385354}
   mainMenuPanel: {fileID: 403738642}
   charSelectPanel: {fileID: 1039670577}
-  languageMode: 0
 --- !u!114 &671018065
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3746,7 +3913,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -4228,7 +4395,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4320,7 +4487,6 @@ GameObject:
   - component: {fileID: 848421613}
   - component: {fileID: 848421612}
   - component: {fileID: 848421611}
-  - component: {fileID: 848421610}
   - component: {fileID: 848421609}
   m_Layer: 5
   m_Name: Slot_Enemy_2
@@ -4368,19 +4534,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &848421610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 848421607}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &848421611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4463,6 +4616,143 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 848421607}
   m_CullTransparentMesh: 1
+--- !u!1 &941225968
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 941225969}
+  - component: {fileID: 941225971}
+  - component: {fileID: 941225970}
+  m_Layer: 5
+  m_Name: Cardpicknow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &941225969
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941225968}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1039670580}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -14, y: 415}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &941225970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941225968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: ea6c8ebe8b6375f408a3a85b724229b2, type: 2}
+  m_sharedMaterial: {fileID: 197346417121708288, guid: ea6c8ebe8b6375f408a3a85b724229b2, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4286154751
+  m_fontColor: {r: 1, g: 0.5295355, b: 0.47358483, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 100
+  m_fontSizeBase: 100
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: -121.847534, y: 0, z: -215.17847, w: -31.109985}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &941225971
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 941225968}
+  m_CullTransparentMesh: 1
 --- !u!1 &962190253
 GameObject:
   m_ObjectHideFlags: 0
@@ -4520,7 +4810,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4699,7 +4989,6 @@ MonoBehaviour:
   battlePanel: {fileID: 1493385354}
   mainMenuPanel: {fileID: 403738642}
   charSelectPanel: {fileID: 1039670577}
-  languageMode: 0
 --- !u!1 &983945564
 GameObject:
   m_ObjectHideFlags: 0
@@ -4890,7 +5179,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5027,7 +5316,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5164,7 +5453,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5361,6 +5650,7 @@ GameObject:
   - component: {fileID: 1039670580}
   - component: {fileID: 1039670579}
   - component: {fileID: 1039670578}
+  - component: {fileID: 1039670581}
   m_Layer: 5
   m_Name: Panel_CharSelect
   m_TagString: Untagged
@@ -5419,6 +5709,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2750047}
+  - {fileID: 941225969}
   m_Father: {fileID: 1021182153}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5426,6 +5717,26 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1039670581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1039670577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c136c57de15e248b5b4283e4999d84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroBuffBannerView
+  selectionLogic: {fileID: 1419478372}
+  bannerPanel: {fileID: 523371472}
+  titleText: {fileID: 941225970}
+  buffDescriptionText: {fileID: 53953906}
+  showDuration: 1
+  startScale: 1.5
+  buffPrefix: "\u0411\u0430\u0444\u0444: "
+  hideWhenEmpty: 1
 --- !u!1 &1052335267
 GameObject:
   m_ObjectHideFlags: 0
@@ -5483,7 +5794,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5620,7 +5931,6 @@ GameObject:
   - component: {fileID: 1057720367}
   - component: {fileID: 1057720366}
   - component: {fileID: 1057720365}
-  - component: {fileID: 1057720364}
   - component: {fileID: 1057720363}
   m_Layer: 5
   m_Name: Slot_Player_1
@@ -5668,19 +5978,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &1057720364
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1057720361}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &1057720365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6679,7 +6976,6 @@ GameObject:
   - component: {fileID: 1222249556}
   - component: {fileID: 1222249555}
   - component: {fileID: 1222249554}
-  - component: {fileID: 1222249553}
   - component: {fileID: 1222249552}
   m_Layer: 5
   m_Name: Slot_Player_5
@@ -6727,19 +7023,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &1222249553
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1222249550}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &1222249554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6834,7 +7117,6 @@ GameObject:
   - component: {fileID: 1238004362}
   - component: {fileID: 1238004361}
   - component: {fileID: 1238004360}
-  - component: {fileID: 1238004359}
   - component: {fileID: 1238004358}
   m_Layer: 5
   m_Name: Slot_Enemy_1
@@ -6882,19 +7164,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &1238004359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1238004356}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &1238004360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7087,7 +7356,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -7331,7 +7600,6 @@ GameObject:
   - component: {fileID: 1300772159}
   - component: {fileID: 1300772158}
   - component: {fileID: 1300772157}
-  - component: {fileID: 1300772156}
   - component: {fileID: 1300772155}
   m_Layer: 5
   m_Name: Slot_Player_4
@@ -7379,19 +7647,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &1300772156
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1300772153}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &1300772157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7635,8 +7890,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
-  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 78d8475cfc66d13439b579568c66340c, type: 2}
+  m_sharedMaterial: {fileID: -5935921715426530183, guid: 78d8475cfc66d13439b579568c66340c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7660,8 +7915,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 38
+  m_fontSizeBase: 38
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7679,7 +7934,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 4
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -7883,6 +8138,58 @@ RectTransform:
   m_AnchoredPosition: {x: -271, y: -425}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1412482053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1412482055}
+  - component: {fileID: 1412482054}
+  m_Layer: 0
+  m_Name: HeroBuffBannerView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1412482054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412482053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6c136c57de15e248b5b4283e4999d84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroBuffBannerView
+  selectionLogic: {fileID: 0}
+  bannerPanel: {fileID: 0}
+  titleText: {fileID: 0}
+  buffDescriptionText: {fileID: 0}
+  showDuration: 0.22
+  startScale: 0.9
+  buffPrefix: "\u0411\u0430\u0444\u0444: "
+  hideWhenEmpty: 1
+--- !u!4 &1412482055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1412482053}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 981.49054, y: 475.5475, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1419478371
 GameObject:
   m_ObjectHideFlags: 0
@@ -7893,7 +8200,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1419478373}
   - component: {fileID: 1419478372}
-  - component: {fileID: 1419478374}
   m_Layer: 0
   m_Name: HeroSelectionLogic
   m_TagString: Untagged
@@ -7916,6 +8222,10 @@ MonoBehaviour:
   availableCards:
   - {fileID: 11400000, guid: 32c630f3174de3f43b51a3099cbaf378, type: 2}
   - {fileID: 11400000, guid: cc3333b8ea9d7d646b2be6826d5ef948, type: 2}
+  - {fileID: 11400000, guid: 9de87b67cb9ee564085bffa6a76de66d, type: 2}
+  - {fileID: 11400000, guid: 5c52b342d8921e9458c27446b76cf71c, type: 2}
+  - {fileID: 11400000, guid: 6f27d15df55bf7d49871222248da3447, type: 2}
+  - {fileID: 11400000, guid: 51f85f4c53166384d9238ed03ac27037, type: 2}
 --- !u!4 &1419478373
 Transform:
   m_ObjectHideFlags: 0
@@ -7931,24 +8241,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1419478374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1419478371}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c020162146a38c48828e6020f4df2c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BattleTurnManager
-  playerCard: {fileID: 0}
-  enemyCard: {fileID: 0}
-  playerHP: 0
-  playerShield: 0
-  enemyHP: 0
-  enemyShield: 0
 --- !u!1 &1473634064
 GameObject:
   m_ObjectHideFlags: 0
@@ -8049,6 +8341,8 @@ GameObject:
   - component: {fileID: 1493385355}
   - component: {fileID: 1493385358}
   - component: {fileID: 1493385359}
+  - component: {fileID: 1493385361}
+  - component: {fileID: 1493385360}
   m_Layer: 5
   m_Name: Panel_Battle
   m_TagString: Untagged
@@ -8134,7 +8428,6 @@ MonoBehaviour:
   battlePanel: {fileID: 1493385354}
   mainMenuPanel: {fileID: 403738642}
   charSelectPanel: {fileID: 1039670577}
-  languageMode: 0
 --- !u!114 &1493385359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8156,6 +8449,42 @@ MonoBehaviour:
   scrollRect: {fileID: 0}
   maxEntries: 30
   newestAtBottom: 1
+--- !u!114 &1493385360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493385354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4872da08230ebb347a33c47a5d113883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleHeroPortraitView
+  battleManager: {fileID: 1473634065}
+  side: 1
+  portraitImage: {fileID: 152042961}
+  useArtwork: 1
+  fallbackSprite: {fileID: -1071410485131729007, guid: 9934ccd50d29ed24ba590b7bd70f897d, type: 3}
+  hideIfMissing: 0
+--- !u!114 &1493385361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1493385354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4872da08230ebb347a33c47a5d113883, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleHeroPortraitView
+  battleManager: {fileID: 1473634065}
+  side: 0
+  portraitImage: {fileID: 505883115}
+  useArtwork: 1
+  fallbackSprite: {fileID: -1538319388043690483, guid: c38383b666e9a5144862957a222a2f85, type: 3}
+  hideIfMissing: 0
 --- !u!1 &1514521896
 GameObject:
   m_ObjectHideFlags: 0
@@ -8487,7 +8816,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8624,7 +8953,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8761,7 +9090,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8978,7 +9307,6 @@ MonoBehaviour:
   battlePanel: {fileID: 0}
   mainMenuPanel: {fileID: 0}
   charSelectPanel: {fileID: 0}
-  languageMode: 0
 --- !u!4 &1700399478
 Transform:
   m_ObjectHideFlags: 0
@@ -9051,7 +9379,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -9417,7 +9745,6 @@ GameObject:
   - component: {fileID: 1920749101}
   - component: {fileID: 1920749100}
   - component: {fileID: 1920749099}
-  - component: {fileID: 1920749098}
   - component: {fileID: 1920749097}
   m_Layer: 5
   m_Name: Slot_Enemy_5
@@ -9465,19 +9792,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &1920749098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920749095}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &1920749099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9711,7 +10025,6 @@ GameObject:
   - component: {fileID: 1932467618}
   - component: {fileID: 1932467617}
   - component: {fileID: 1932467616}
-  - component: {fileID: 1932467615}
   - component: {fileID: 1932467614}
   m_Layer: 5
   m_Name: Slot_Enemy_4
@@ -9759,19 +10072,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &1932467615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1932467612}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &1932467616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10005,7 +10305,6 @@ GameObject:
   - component: {fileID: 2011067827}
   - component: {fileID: 2011067826}
   - component: {fileID: 2011067825}
-  - component: {fileID: 2011067824}
   - component: {fileID: 2011067823}
   m_Layer: 5
   m_Name: Slot_Enemy_3
@@ -10053,19 +10352,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &2011067824
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2011067821}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &2011067825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10281,7 +10567,6 @@ GameObject:
   - component: {fileID: 2045748389}
   - component: {fileID: 2045748388}
   - component: {fileID: 2045748387}
-  - component: {fileID: 2045748386}
   - component: {fileID: 2045748385}
   m_Layer: 5
   m_Name: Slot_Player_3
@@ -10329,19 +10614,6 @@ MonoBehaviour:
   portraitImage: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   pickedColor: {r: 0, g: 1, b: 0, a: 1}
---- !u!114 &2045748386
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045748383}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0432a6a898d9c3345adfc5ac8d9fea22, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HeroSelectionLogic
-  availableCards: []
 --- !u!114 &2045748387
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10782,3 +11054,4 @@ SceneRoots:
   - {fileID: 2099912081}
   - {fileID: 1700399478}
   - {fileID: 82965984}
+  - {fileID: 1412482055}

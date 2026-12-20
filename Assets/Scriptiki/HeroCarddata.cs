@@ -25,9 +25,7 @@ public class HeroCardData : ScriptableObject
     public Sprite iconPlaceholder;
     public Sprite artworkPlaceholder;
 
-    [Header("Тексты (RU / EN)")]
-    public string titleRU;
-    public string titleEN;
-    [TextArea] public string buffDescRU;
-    [TextArea] public string buffDescEN;
+    [Header("Тексты")]
+    public string title;
+    [TextArea] public string buffDesc;
 }

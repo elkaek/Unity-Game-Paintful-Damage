@@ -4,13 +4,6 @@ using UnityEngine.UI;
 
 public class BattleEndScreenView : MonoBehaviour
 {
-    public enum LanguageMode
-    {
-        Auto,
-        Russian,
-        English
-    }
-
     public BattleTurnManager battleManager;
 
     [Header("окно завершения боя")]
@@ -27,9 +20,6 @@ public class BattleEndScreenView : MonoBehaviour
     public GameObject battlePanel;
     public GameObject mainMenuPanel;
     public GameObject charSelectPanel;
-
-    [Header("язык")]
-    public LanguageMode languageMode = LanguageMode.Auto;
 
     private bool wasBattleOver;
     private bool isSubscribed;
@@ -114,7 +104,7 @@ public class BattleEndScreenView : MonoBehaviour
     {
         if (string.IsNullOrEmpty(msg)) return;
 
-        if (msg.Contains("Победа") || msg.Contains("Луз") || msg.Contains("Ничья"))
+        if (msg.Contains("Победа") || msg.Contains("Поражение") || msg.Contains("Луз") || msg.Contains("Ничья"))
         {
             ShowEndScreen();
         }
@@ -160,28 +150,19 @@ public class BattleEndScreenView : MonoBehaviour
         endPanel.SetActive(true);
     }
 
-    private bool IsRussian()
-    {
-        if (languageMode == LanguageMode.Russian) return true;
-        if (languageMode == LanguageMode.English) return false;
-
-        return Application.systemLanguage == SystemLanguage.Russian;
-    }
-
     private void UpdateResultText()
     {
-        bool ru = IsRussian();
         string message;
 
         int pHp = battleManager != null ? battleManager.playerHP : 0;
         int eHp = battleManager != null ? battleManager.enemyHP : 0;
 
         if (pHp > eHp)
-            message = ru ? "ПОБЕДА!" : "VICTORY!";
+            message = "ПОБЕДА!";
         else if (eHp > pHp)
-            message = ru ? "ПОРАЖЕНИЕ!" : "LOSE!";
+            message = "ПОРАЖЕНИЕ!";
         else
-            message = ru ? "НИЧЬЯ!" : "DRAW!";
+            message = "НИЧЬЯ!";
 
         if (resultTmpText != null)
         {

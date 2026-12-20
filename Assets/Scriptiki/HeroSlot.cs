@@ -37,6 +37,7 @@ public class HeroSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             selectionLogic.OnHeroPicked += HandleHeroPicked;
 
         RefreshSlot();
+        RefreshColor();
     }
 
     private void OnDisable()
@@ -69,10 +70,21 @@ public class HeroSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private void HandleHeroPicked(PickSide pickedSide, HeroCardData pickedCard)
     {
         if (pickedSide != side || slotBackground == null) return;
-        if (selectionLogic == null || cardIndex < 0 || cardIndex >= selectionLogic.availableCards.Count) return;
+        RefreshColor();
+    }
 
-        bool isThisCard = selectionLogic.availableCards[cardIndex] == pickedCard;
-        slotBackground.color = isThisCard ? pickedColor : normalColor;
+    private void RefreshColor()
+    {
+        if (slotBackground == null || selectionLogic == null) return;
+        if (cardIndex < 0 || cardIndex >= selectionLogic.availableCards.Count) return;
+
+        HeroCardData selected = side == PickSide.Player
+            ? selectionLogic.selectedPlayerHero
+            : selectionLogic.selectedEnemyHero;
+
+        slotBackground.color = (selected != null && selectionLogic.availableCards[cardIndex] == selected)
+            ? pickedColor
+            : normalColor;
     }
 
     public void RefreshSlot()
@@ -83,10 +95,8 @@ public class HeroSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         HeroCardData card = selectionLogic.availableCards[cardIndex];
         if (card == null) return;
 
-        string title = string.IsNullOrEmpty(card.titleRU) ? card.titleEN : card.titleRU;
-
         if (labelText != null)
-            labelText.text = title;
+            labelText.text = card.title;
 
         if (portraitImage != null && card.iconPlaceholder != null)
             portraitImage.sprite = card.iconPlaceholder;

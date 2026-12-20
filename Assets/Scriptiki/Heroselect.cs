@@ -36,6 +36,8 @@ public class HeroSelectionLogic : MonoBehaviour
         if (index < 0 || index >= availableCards.Count) return;
 
         HeroCardData card = availableCards[index];
+        if (card == null) return;
+
         if (side == PickSide.Player)
             selectedPlayerHero = card;
         else
@@ -44,15 +46,10 @@ public class HeroSelectionLogic : MonoBehaviour
         OnHeroPicked?.Invoke(side, card);
     }
 
-    public string FormatCardTooltip(HeroCardData card, bool isRussian = true)
+    public string FormatCardTooltip(HeroCardData card)
     {
         if (card == null) return string.Empty;
 
-        string title = isRussian ? card.titleRU : card.titleEN;
-        string buff = isRussian ? card.buffDescRU : card.buffDescEN;
-
-        return isRussian
-            ? $"{title}\nHP: {card.startHP} | ŸËÚ: {card.startShield}\n¡‡ÙÙ: {buff}"
-            : $"{title}\nHP: {card.startHP} | Shield: {card.startShield}\nBuff: {buff}";
+        return $"{card.title}\nHP: {card.startHP} | ŸËÚ: {card.startShield}\n¡‡ÙÙ: {card.buffDesc}";
     }
 }
