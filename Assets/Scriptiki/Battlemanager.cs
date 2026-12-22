@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -26,6 +27,13 @@ public class BattleTurnManager : MonoBehaviour
     public int enemyHP;
     public int enemyShield;
 
+    [Header("Анимация получения урона")]
+    public RectTransform playerCardRect;
+    public RectTransform enemyCardRect;
+    public float hitDuration = 0.22f;
+    public float hitShakeStrength = 14f;
+    public float hitTiltAngle = 8f;
+
     public int currentRound { get; private set; } = 1;
     public int completedRounds { get; private set; } = 0;
     public bool isBattleOver { get; private set; } = false;
@@ -41,12 +49,30 @@ public class BattleTurnManager : MonoBehaviour
 
     public event Action OnBattleUpdated;
     public event Action<string> OnLogMessage;
+    public event Action<TurnSide, bool, int, int> OnCardHit;
 
     private TurnSide roundStarterSide = TurnSide.Player;
+
+    private Coroutine playerHitRoutine;
+    private Coroutine enemyHitRoutine;
+
+    private Vector2 playerBasePos;
+    private Quaternion playerBaseRot;
+    private bool playerCached;
+
+    private Vector2 enemyBasePos;
+    private Quaternion enemyBaseRot;
+    private bool enemyCached;
 
     private void Awake()
     {
         dicePool = new DicePoolController();
+        CacheCardRects();
+    }
+
+    private void OnDisable()
+    {
+        StopHitAnimations();
     }
 
     public int GetMaxSelectable()
@@ -78,6 +104,7 @@ public class BattleTurnManager : MonoBehaviour
         currentTurn = roundStarterSide;
         currentPhase = firstPhase;
 
+        StopHitAnimations();
         StartTurn();
     }
 
@@ -251,29 +278,126 @@ public class BattleTurnManager : MonoBehaviour
         if (attacker == TurnSide.Player)
         {
             int rest = dmg;
+            int absorbed = 0;
+
             if (!ignoreShield && enemyShield > 0)
             {
-                int absorbed = Mathf.Min(enemyShield, rest);
+                absorbed = Mathf.Min(enemyShield, rest);
                 enemyShield -= absorbed;
                 rest -= absorbed;
             }
+
+            int prevHP = enemyHP;
             enemyHP = Mathf.Max(0, enemyHP - rest);
+            bool hpDropped = enemyHP < prevHP;
+
             OnLogMessage?.Invoke($"Игрок нанес {dmg} урона (в HP {rest}, HP врага: {enemyHP}, щит: {enemyShield})");
+            OnCardHit?.Invoke(TurnSide.Enemy, hpDropped, rest, absorbed);
+
+            if (hpDropped)
+                PlayHitShake(TurnSide.Enemy);
+
             return rest;
         }
         else
         {
             int rest = dmg;
+            int absorbed = 0;
+
             if (!ignoreShield && playerShield > 0)
             {
-                int absorbed = Mathf.Min(playerShield, rest);
+                absorbed = Mathf.Min(playerShield, rest);
                 playerShield -= absorbed;
                 rest -= absorbed;
             }
+
+            int prevHP = playerHP;
             playerHP = Mathf.Max(0, playerHP - rest);
+            bool hpDropped = playerHP < prevHP;
+
             OnLogMessage?.Invoke($"Враг нанес {dmg} урона (в HP {rest}, HP игрока: {playerHP}, щит: {playerShield})");
+            OnCardHit?.Invoke(TurnSide.Player, hpDropped, rest, absorbed);
+
+            if (hpDropped)
+                PlayHitShake(TurnSide.Player);
+
             return rest;
         }
+    }
+
+    private void CacheCardRects()
+    {
+        if (playerCardRect != null && !playerCached)
+        {
+            playerBasePos = playerCardRect.anchoredPosition;
+            playerBaseRot = playerCardRect.localRotation;
+            playerCached = true;
+        }
+
+        if (enemyCardRect != null && !enemyCached)
+        {
+            enemyBasePos = enemyCardRect.anchoredPosition;
+            enemyBaseRot = enemyCardRect.localRotation;
+            enemyCached = true;
+        }
+    }
+
+    private void StopHitAnimations()
+    {
+        if (playerHitRoutine != null) { StopCoroutine(playerHitRoutine); playerHitRoutine = null; }
+        if (enemyHitRoutine != null) { StopCoroutine(enemyHitRoutine); enemyHitRoutine = null; }
+
+        if (playerCardRect != null && playerCached)
+        {
+            playerCardRect.anchoredPosition = playerBasePos;
+            playerCardRect.localRotation = playerBaseRot;
+        }
+
+        if (enemyCardRect != null && enemyCached)
+        {
+            enemyCardRect.anchoredPosition = enemyBasePos;
+            enemyCardRect.localRotation = enemyBaseRot;
+        }
+    }
+
+    private void PlayHitShake(TurnSide target)
+    {
+        CacheCardRects();
+
+        if (target == TurnSide.Player && playerCardRect != null)
+        {
+            if (playerHitRoutine != null) StopCoroutine(playerHitRoutine);
+            playerHitRoutine = StartCoroutine(ShakeCard(playerCardRect, playerBasePos, playerBaseRot, true));
+        }
+        else if (target == TurnSide.Enemy && enemyCardRect != null)
+        {
+            if (enemyHitRoutine != null) StopCoroutine(enemyHitRoutine);
+            enemyHitRoutine = StartCoroutine(ShakeCard(enemyCardRect, enemyBasePos, enemyBaseRot, false));
+        }
+    }
+
+    private IEnumerator ShakeCard(RectTransform rect, Vector2 basePos, Quaternion baseRot, bool isPlayer)
+    {
+        float t = 0f;
+        while (t < hitDuration)
+        {
+            t += Time.deltaTime;
+            float d = 1f - Mathf.Clamp01(t / hitDuration);
+
+            float x = UnityEngine.Random.Range(-1f, 1f) * hitShakeStrength * d;
+            float y = UnityEngine.Random.Range(-1f, 1f) * hitShakeStrength * 0.5f * d;
+            float angle = UnityEngine.Random.Range(-hitTiltAngle, hitTiltAngle) * d;
+
+            rect.anchoredPosition = basePos + new Vector2(x, y);
+            rect.localRotation = baseRot * Quaternion.Euler(0f, 0f, angle);
+            yield return null;
+        }
+
+        rect.anchoredPosition = basePos;
+        rect.localRotation = baseRot;
+
+        if (isPlayer) playerHitRoutine = null;
+        else enemyHitRoutine = null;
     }
 
     private void GainShield(TurnSide target, int amount)
