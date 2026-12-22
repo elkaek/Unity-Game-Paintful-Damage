@@ -17,6 +17,6 @@ MonoBehaviour:
   startShield: 0
   buffType: 6
   iconPlaceholder: {fileID: 0}
-  artworkPlaceholder: {fileID: 0}
+  artworkPlaceholder: {fileID: -1295580069206978182, guid: bd8bc8bfc3fdff2459daa071d462fdfb, type: 3}
   title: "5\u043E\u0440\u043A\u0430"
   buffDesc: "\u0417\u0430\u0432\u043E\u0437 - \u0435\u0441\u043B\u0438 \u0437\u0430 \u0445\u043E\u0434 \u043D\u0438 \u0440\u0430\u0437\u0443 \u043D\u0435 \u0431\u044B\u043B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D \u0440\u0435\u0440\u043E\u043B\u043B +2 \u043A \u0430\u0442\u0430\u043A\u0435 "
