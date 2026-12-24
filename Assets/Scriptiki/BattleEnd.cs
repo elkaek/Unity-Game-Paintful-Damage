@@ -142,7 +142,6 @@ public class BattleEndScreenView : MonoBehaviour
 
         if (endPanel == null)
         {
-            Debug.LogWarning("[BattleEndScreenView] Не назначен");
             return;
         }
 

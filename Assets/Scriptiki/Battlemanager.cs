@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,7 +27,7 @@ public class BattleTurnManager : MonoBehaviour
     public int enemyHP;
     public int enemyShield;
 
-    [Header("Анимация получения урона")]
+    [Header("РђРЅРёРјР°С†РёСЏ РїРѕР»СѓС‡РµРЅРёСЏ СѓСЂРѕРЅР°")]
     public RectTransform playerCardRect;
     public RectTransform enemyCardRect;
     public float hitDuration = 0.22f;
@@ -51,8 +51,6 @@ public class BattleTurnManager : MonoBehaviour
     public event Action<string> OnLogMessage;
     public event Action<TurnSide, bool, int, int> OnCardHit;
 
-    private TurnSide roundStarterSide = TurnSide.Player;
-
     private Coroutine playerHitRoutine;
     private Coroutine enemyHitRoutine;
 
@@ -73,6 +71,14 @@ public class BattleTurnManager : MonoBehaviour
     private void OnDisable()
     {
         StopHitAnimations();
+    }
+
+    public RoundPhase GetPhaseForSide(TurnSide side)
+    {
+        if (side == TurnSide.Player)
+            return currentPhase;
+
+        return currentPhase == RoundPhase.Attack ? RoundPhase.Defense : RoundPhase.Attack;
     }
 
     public int GetMaxSelectable()
@@ -100,29 +106,30 @@ public class BattleTurnManager : MonoBehaviour
         lastMaxDamageValue = 0;
         lastSummaryRound = 0;
 
-        roundStarterSide = TurnSide.Player;
-        currentTurn = roundStarterSide;
+        currentTurn = TurnSide.Player;
         currentPhase = firstPhase;
 
         StopHitAnimations();
-        StartTurn();
+        StartRound();
     }
 
     public void StartTurn()
     {
+        StartRound();
+    }
+
+    private void StartRound()
+    {
         if (isBattleOver) return;
 
+        currentTurn = TurnSide.Player;
         playerShield = 0;
         enemyShield = 0;
 
         dicePool.RollAllForNewTurn();
-        OnLogMessage?.Invoke($"Раунд {currentRound}/{MaxRoundsLimit} Ход: {currentTurn} Фаза: {currentPhase}");
+        string phaseName = currentPhase == RoundPhase.Attack ? "РђС‚Р°РєР°" : "Р—Р°С‰РёС‚Р°";
+        OnLogMessage?.Invoke($"Р Р°СѓРЅРґ {currentRound}/{MaxRoundsLimit} вЂ” С‚РІРѕСЏ С„Р°Р·Р°: {phaseName} (РґРѕ {GetMaxSelectable()} РєСѓР±.)");
         OnBattleUpdated?.Invoke();
-
-        if (currentTurn == TurnSide.Enemy)
-        {
-            RunEnemyTurn();
-        }
     }
 
     public void SelectDie(int index)
@@ -149,53 +156,58 @@ public class BattleTurnManager : MonoBehaviour
     {
         if (isBattleOver || currentTurn != TurnSide.Player) return;
 
-        List<DiceSlotData> picked = dicePool.GetSelectedDice();
-        if (picked.Count == 0) return;
+        List<DiceSlotData> playerPicked = dicePool.GetSelectedDice();
+        if (playerPicked.Count == 0) return;
 
-        int rerollsSpent = DicePoolController.MaxRerolls - dicePool.RerollsLeft;
-        ApplyTurnResult(TurnSide.Player, picked, rerollsSpent);
-        NextTurn();
+        int playerRerollsSpent = DicePoolController.MaxRerolls - dicePool.RerollsLeft;
+        RoundPhase playerPhase = currentPhase;
+        RoundPhase enemyPhase = GetPhaseForSide(TurnSide.Enemy);
+
+        // РЎС‡РёС‚Р°РµРј СЂРµР·СѓР»СЊС‚Р°С‚ РёРіСЂРѕРєР°
+        CalcResult playerResult = CalculateValue(TurnSide.Player, playerPhase, playerPicked, playerRerollsSpent);
+
+        // Р’СЂР°Рі СЃСЂР°Р·Сѓ Р±СЂРѕСЃР°РµС‚ РєСѓР±С‹ Рё РІС‹Р±РёСЂР°РµС‚ СЃРІРѕРё (РґРѕ 3 РЅР° Р·Р°С‰РёС‚Сѓ РёР»Рё РґРѕ 4 РЅР° Р°С‚Р°РєСѓ)
+        int enemyMaxSelect = enemyPhase == RoundPhase.Attack ? 4 : 3;
+        dicePool.RollAllForNewTurn();
+        List<DiceSlotData> enemyPicked = PickEnemyDice(enemyMaxSelect, out int enemyRerollsSpent);
+        CalcResult enemyResult = CalculateValue(TurnSide.Enemy, enemyPhase, enemyPicked, enemyRerollsSpent);
+
+        // РџСЂРёРјРµРЅСЏРµРј РІСЃС‚СЂРµС‡РЅРѕРµ СЂР°Р·СЂРµС€РµРЅРёРµ: РђС‚Р°РєР° - Р—Р°С‰РёС‚Р° = РЈСЂРѕРЅ
+        if (playerPhase == RoundPhase.Attack)
+        {
+            ResolveClash(
+                attacker: TurnSide.Player,
+                atk: playerResult,
+                defender: TurnSide.Enemy,
+                def: enemyResult
+            );
+        }
+        else
+        {
+            ResolveClash(
+                attacker: TurnSide.Enemy,
+                atk: enemyResult,
+                defender: TurnSide.Player,
+                def: playerResult
+            );
+        }
+
+        // РџСЂРёРјРµРЅСЏРµРј Р»РµС‡РµРЅРёРµ РѕС‚ Р±Р°С„С„РѕРІ
+        if (playerResult.heal > 0) HealTarget(TurnSide.Player, playerResult.heal);
+        if (enemyResult.heal > 0) HealTarget(TurnSide.Enemy, enemyResult.heal);
+
+        OnBattleUpdated?.Invoke();
+        AdvanceRound();
     }
 
-    private void RunEnemyTurn()
+    private struct CalcResult
     {
-        if (isBattleOver) return;
-
-        for (int r = 0; r < DicePoolController.MaxRerolls; r++)
-        {
-            bool hasLow = false;
-            foreach (DiceSlotData die in dicePool.Dice)
-            {
-                die.isSelected = die.currentValue <= 2;
-                if (die.isSelected) hasLow = true;
-            }
-
-            if (!hasLow) break;
-            dicePool.RerollSelected();
-        }
-
-        foreach (DiceSlotData die in dicePool.Dice)
-        {
-            die.isSelected = false;
-        }
-
-        List<DiceSlotData> sorted = new List<DiceSlotData>(dicePool.Dice);
-        sorted.Sort((a, b) => b.currentValue.CompareTo(a.currentValue));
-
-        int limit = Mathf.Min(GetMaxSelectable(), sorted.Count);
-        List<DiceSlotData> picked = new List<DiceSlotData>();
-        for (int i = 0; i < limit; i++)
-        {
-            sorted[i].isSelected = true;
-            picked.Add(sorted[i]);
-        }
-
-        int rerollsSpent = DicePoolController.MaxRerolls - dicePool.RerollsLeft;
-        ApplyTurnResult(TurnSide.Enemy, picked, rerollsSpent);
-        NextTurn();
+        public int value;
+        public bool ignoreShield;
+        public int heal;
     }
 
-    private void ApplyTurnResult(TurnSide actor, List<DiceSlotData> picked, int rerollsSpent)
+    private CalcResult CalculateValue(TurnSide actor, RoundPhase phase, List<DiceSlotData> picked, int rerollsSpent)
     {
         HeroCardData hero = actor == TurnSide.Player ? playerCard : enemyCard;
         HeroBuffType buff = hero != null ? hero.buffType : HeroBuffType.None;
@@ -222,107 +234,152 @@ public class BattleTurnManager : MonoBehaviour
             }
         }
 
-        bool ignoreShield = false;
-        int heal = 0;
+        CalcResult result = new CalcResult
+        {
+            value = total,
+            ignoreShield = false,
+            heal = 0
+        };
 
-        if (currentPhase == RoundPhase.Attack)
+        if (phase == RoundPhase.Attack)
         {
             if (buff == HeroBuffType.IgnoreShieldOnAllFours && allFours)
-                ignoreShield = true;
+                result.ignoreShield = true;
 
             if (buff == HeroBuffType.DoubleDamageOnPairs && picked.Count >= 2 && hasPair)
-                total *= 2;
+                result.value *= 2;
 
             if (buff == HeroBuffType.FlatBonusOnMaxRoll && maxRolled)
-                total += 5;
+                result.value += 5;
 
             if (buff == HeroBuffType.LifestealOnThreeDice && picked.Count == 3)
-                heal = 2;
+                result.heal = 2;
 
             if (buff == HeroBuffType.RerollBonusDamage && rerollsSpent == 0)
-                total += 2;
-
-            int dealt = DealDamage(actor, total, ignoreShield);
-            lastAttackValue = total;
-            lastDefenseValue = 0;
-            lastMaxDamageValue = Mathf.Max(lastMaxDamageValue, dealt);
-            lastSummaryRound = currentRound;
+                result.value += 2;
         }
         else
         {
             if (buff == HeroBuffType.BonusShieldOnEven)
-                total += evenCount * 3;
+                result.value += evenCount * 3;
 
             if (buff == HeroBuffType.FlatBonusOnMaxRoll && maxRolled)
-                total += 5;
+                result.value += 5;
 
             if (buff == HeroBuffType.LifestealOnThreeDice && picked.Count == 3)
-                heal = 2;
-
-            GainShield(actor, total);
-            lastDefenseValue = total;
-            lastAttackValue = 0;
-            lastSummaryRound = currentRound;
+                result.heal = 2;
         }
 
-        if (heal > 0)
-        {
-            HealTarget(actor, heal);
-        }
-
-        OnBattleUpdated?.Invoke();
+        return result;
     }
 
-    private int DealDamage(TurnSide attacker, int dmg, bool ignoreShield)
+    private List<DiceSlotData> PickEnemyDice(int maxSelect, out int rerollsSpent)
     {
-        if (attacker == TurnSide.Player)
+        for (int r = 0; r < DicePoolController.MaxRerolls; r++)
         {
-            int rest = dmg;
-            int absorbed = 0;
-
-            if (!ignoreShield && enemyShield > 0)
+            bool hasLow = false;
+            foreach (DiceSlotData die in dicePool.Dice)
             {
-                absorbed = Mathf.Min(enemyShield, rest);
-                enemyShield -= absorbed;
-                rest -= absorbed;
+                die.isSelected = die.currentValue <= 2;
+                if (die.isSelected) hasLow = true;
             }
 
+            if (!hasLow) break;
+            dicePool.RerollSelected();
+        }
+
+        foreach (DiceSlotData die in dicePool.Dice)
+            die.isSelected = false;
+
+        List<DiceSlotData> sorted = new List<DiceSlotData>(dicePool.Dice);
+        sorted.Sort((a, b) => b.currentValue.CompareTo(a.currentValue));
+
+        int limit = Mathf.Min(maxSelect, sorted.Count);
+        List<DiceSlotData> picked = new List<DiceSlotData>();
+        for (int i = 0; i < limit; i++)
+        {
+            sorted[i].isSelected = true;
+            picked.Add(sorted[i]);
+        }
+
+        rerollsSpent = DicePoolController.MaxRerolls - dicePool.RerollsLeft;
+        return picked;
+    }
+
+    private void ResolveClash(TurnSide attacker, CalcResult atk, TurnSide defender, CalcResult def)
+    {
+        int attackVal = atk.value;
+        int defenseVal = atk.ignoreShield ? 0 : def.value;
+        int absorbed = Mathf.Min(attackVal, defenseVal);
+        int damageToHP = Mathf.Max(0, attackVal - defenseVal);
+
+        lastAttackValue = attackVal;
+        lastDefenseValue = defenseVal;
+        lastMaxDamageValue = damageToHP;
+        lastSummaryRound = currentRound;
+
+        // РџРѕРєР°Р·С‹РІР°РµРј С‰РёС‚ РЅР° РјРѕРјРµРЅС‚ СЃС‚РѕР»РєРЅРѕРІРµРЅРёСЏ РґР»СЏ UI
+        if (defender == TurnSide.Enemy)
+        {
+            enemyShield = Mathf.Max(0, defenseVal - attackVal);
+            playerShield = 0;
+
             int prevHP = enemyHP;
-            enemyHP = Mathf.Max(0, enemyHP - rest);
+            enemyHP = Mathf.Max(0, enemyHP - damageToHP);
             bool hpDropped = enemyHP < prevHP;
 
-            OnLogMessage?.Invoke($"Игрок нанес {dmg} урона (в HP {rest}, HP врага: {enemyHP}, щит: {enemyShield})");
-            OnCardHit?.Invoke(TurnSide.Enemy, hpDropped, rest, absorbed);
+            OnLogMessage?.Invoke($"РђС‚Р°РєР° РёРіСЂРѕРєР° {attackVal} в€’ Р—Р°С‰РёС‚Р° РІСЂР°РіР° {defenseVal} = {damageToHP} СѓСЂРѕРЅР° (HP РІСЂР°РіР°: {enemyHP})");
+            OnCardHit?.Invoke(TurnSide.Enemy, hpDropped, damageToHP, absorbed);
 
             if (hpDropped)
                 PlayHitShake(TurnSide.Enemy);
-
-            return rest;
         }
         else
         {
-            int rest = dmg;
-            int absorbed = 0;
-
-            if (!ignoreShield && playerShield > 0)
-            {
-                absorbed = Mathf.Min(playerShield, rest);
-                playerShield -= absorbed;
-                rest -= absorbed;
-            }
+            playerShield = Mathf.Max(0, defenseVal - attackVal);
+            enemyShield = 0;
 
             int prevHP = playerHP;
-            playerHP = Mathf.Max(0, playerHP - rest);
+            playerHP = Mathf.Max(0, playerHP - damageToHP);
             bool hpDropped = playerHP < prevHP;
 
-            OnLogMessage?.Invoke($"Враг нанес {dmg} урона (в HP {rest}, HP игрока: {playerHP}, щит: {playerShield})");
-            OnCardHit?.Invoke(TurnSide.Player, hpDropped, rest, absorbed);
+            OnLogMessage?.Invoke($"РђС‚Р°РєР° РІСЂР°РіР° {attackVal} в€’ Р—Р°С‰РёС‚Р° РёРіСЂРѕРєР° {defenseVal} = {damageToHP} СѓСЂРѕРЅР° (HP РёРіСЂРѕРєР°: {playerHP})");
+            OnCardHit?.Invoke(TurnSide.Player, hpDropped, damageToHP, absorbed);
 
             if (hpDropped)
                 PlayHitShake(TurnSide.Player);
-
-            return rest;
         }
+    }
+
+    private void AdvanceRound()
+    {
+        if (playerHP <= 0 || enemyHP <= 0)
+        {
+            isBattleOver = true;
+            OnLogMessage?.Invoke(playerHP > 0 ? "РџРѕР±РµРґР° РёРіСЂРѕРєР°!" : "РџРѕР±РµРґР° РІСЂР°РіР°!");
+            OnBattleUpdated?.Invoke();
+            return;
+        }
+
+        completedRounds = Mathf.Min(MaxRoundsLimit, currentRound);
+
+        if (currentRound >= MaxRoundsLimit)
+        {
+            isBattleOver = true;
+            if (playerHP > enemyHP)
+                OnLogMessage?.Invoke("РќР°РєРѕРЅРµС†-С‚Рѕ. РџРѕР±РµРґР° РёРіСЂРѕРєР° РїРѕ HP!");
+            else if (enemyHP > playerHP)
+                OnLogMessage?.Invoke("Р­С‚Рѕ РєРѕРЅРµС†. РџРѕР±РµРґР° РІСЂР°РіР° РїРѕ HP!");
+            else
+                OnLogMessage?.Invoke("Р—Р°РєРѕРЅС‡РёР»Рё. РќРёС‡СЊСЏ!");
+
+            OnBattleUpdated?.Invoke();
+            return;
+        }
+
+        currentRound++;
+        currentPhase = currentPhase == RoundPhase.Attack ? RoundPhase.Defense : RoundPhase.Attack;
+        StartRound();
     }
 
     private void CacheCardRects()
@@ -400,20 +457,6 @@ public class BattleTurnManager : MonoBehaviour
         else enemyHitRoutine = null;
     }
 
-    private void GainShield(TurnSide target, int amount)
-    {
-        if (target == TurnSide.Player)
-        {
-            playerShield += amount;
-            OnLogMessage?.Invoke($"Игрок получил +{amount} щита (итого: {playerShield})");
-        }
-        else
-        {
-            enemyShield += amount;
-            OnLogMessage?.Invoke($"Враг получил +{amount} щита (итого: {enemyShield})");
-        }
-    }
-
     private void HealTarget(TurnSide target, int amount)
     {
         if (target == TurnSide.Player)
@@ -426,46 +469,5 @@ public class BattleTurnManager : MonoBehaviour
             int max = enemyCard != null ? enemyCard.startHP : 30;
             enemyHP = Mathf.Min(max, enemyHP + amount);
         }
-    }
-
-    private void NextTurn()
-    {
-        if (playerHP <= 0 || enemyHP <= 0)
-        {
-            isBattleOver = true;
-            OnLogMessage?.Invoke(playerHP > 0 ? "Победа игрока!" : "Победа врага!");
-            OnBattleUpdated?.Invoke();
-            return;
-        }
-
-        if (currentTurn == TurnSide.Player)
-        {
-            currentTurn = TurnSide.Enemy;
-            StartTurn();
-            return;
-        }
-
-        completedRounds = Mathf.Min(MaxRoundsLimit, currentRound);
-
-        if (currentRound >= MaxRoundsLimit)
-        {
-            isBattleOver = true;
-            if (playerHP > enemyHP)
-                OnLogMessage?.Invoke("Наконец-то. Победа игрока по HP!");
-            else if (enemyHP > playerHP)
-                OnLogMessage?.Invoke("Это конец. Победа врага по HP!");
-            else
-                OnLogMessage?.Invoke("Закончили. Ничья!");
-
-            OnBattleUpdated?.Invoke();
-            return;
-        }
-
-        currentRound++;
-        currentTurn = TurnSide.Player;
-        currentPhase = currentPhase == RoundPhase.Attack ? RoundPhase.Defense : RoundPhase.Attack;
-        lastMaxDamageValue = 0;
-
-        StartTurn();
     }
 }
